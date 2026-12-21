@@ -1,5 +1,7 @@
 # 朝圣者之路 · 手机 App 版（Android APK + PWA）
 
+> 在线试玩：https://wangjie-cyber.github.io/pilgrim-road/ · 源码仓库：https://github.com/wangjie-cyber/pilgrim-road
+
 把原来的单文件网页游戏《朝圣者之路 · 3D 模型工坊》原封不动地装进手机：
 
 - **Android APK**：Capacitor 8 原生外壳 + 系统 WebView，带启动图、应用图标、震动反馈、返回键处理、后台自动暂停、竖屏锁定，**完全离线**。
