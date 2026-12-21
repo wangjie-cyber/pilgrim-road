@@ -1,0 +1,177 @@
+[
+ {
+  "id": "pilgrim",
+  "tris": 880,
+  "bytes": 37656
+ },
+ {
+  "id": "companion",
+  "tris": 710,
+  "bytes": 26360
+ },
+ {
+  "id": "horse",
+  "tris": 340,
+  "bytes": 23592
+ },
+ {
+  "id": "yak",
+  "tris": 348,
+  "bytes": 22476
+ },
+ {
+  "id": "bike",
+  "tris": 1162,
+  "bytes": 32352
+ },
+ {
+  "id": "oxcart",
+  "tris": 1276,
+  "bytes": 43476
+ },
+ {
+  "id": "trike",
+  "tris": 1166,
+  "bytes": 39904
+ },
+ {
+  "id": "tractor",
+  "tris": 1672,
+  "bytes": 49048
+ },
+ {
+  "id": "truck",
+  "tris": 2058,
+  "bytes": 46492
+ },
+ {
+  "id": "camp",
+  "tris": 710,
+  "bytes": 41264
+ },
+ {
+  "id": "prayerwheel",
+  "tris": 1282,
+  "bytes": 35908
+ },
+ {
+  "id": "manistone",
+  "tris": 180,
+  "bytes": 12256
+ },
+ {
+  "id": "pine",
+  "tris": 80,
+  "bytes": 5788
+ },
+ {
+  "id": "rock",
+  "tris": 60,
+  "bytes": 2928
+ },
+ {
+  "id": "lanternpost",
+  "tris": 110,
+  "bytes": 8964
+ },
+ {
+  "id": "stele",
+  "tris": 300,
+  "bytes": 24608
+ },
+ {
+  "id": "potala",
+  "tris": 928,
+  "bytes": 67320
+ },
+ {
+  "id": "gate",
+  "tris": 692,
+  "bytes": 35936
+ },
+ {
+  "id": "minaret",
+  "tris": 1112,
+  "bytes": 38872
+ },
+ {
+  "id": "lighthouse",
+  "tris": 1130,
+  "bytes": 49908
+ },
+ {
+  "id": "kailash",
+  "tris": 286,
+  "bytes": 31088
+ },
+ {
+  "id": "npc_kneeler",
+  "tris": 278,
+  "bytes": 19704
+ },
+ {
+  "id": "npc_blindman",
+  "tris": 624,
+  "bytes": 28780
+ },
+ {
+  "id": "npc_dog",
+  "tris": 508,
+  "bytes": 19032
+ },
+ {
+  "id": "npc_oldwoman",
+  "tris": 544,
+  "bytes": 22872
+ },
+ {
+  "id": "npc_student",
+  "tris": 970,
+  "bytes": 38668
+ },
+ {
+  "id": "npc_tourist",
+  "tris": 420,
+  "bytes": 23220
+ },
+ {
+  "id": "npc_monk",
+  "tris": 580,
+  "bytes": 26244
+ },
+ {
+  "id": "npc_child",
+  "tris": 760,
+  "bytes": 24496
+ },
+ {
+  "id": "npc_keeper",
+  "tris": 438,
+  "bytes": 25396
+ },
+ {
+  "id": "npc_family",
+  "tris": 788,
+  "bytes": 38328
+ },
+ {
+  "id": "npc_photographer",
+  "tris": 312,
+  "bytes": 18404
+ },
+ {
+  "id": "npc_returner",
+  "tris": 488,
+  "bytes": 23604
+ },
+ {
+  "id": "npc_teacher",
+  "tris": 628,
+  "bytes": 28184
+ },
+ {
+  "id": "npc_courier",
+  "tris": 840,
+  "bytes": 33424
+ }
+]

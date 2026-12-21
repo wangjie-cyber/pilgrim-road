@@ -1,0 +1,21 @@
+{
+  "name": "朝圣者之路 · 赛博朝圣",
+  "short_name": "朝圣者之路",
+  "description": "从你所在的城市出发，徒步或骑马、骑牛车、自行车，走到世界的中心冈仁波齐。路上有 14 位带建模的路人、会说话的同行者、每日路书与 3D 实景。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#05060c",
+  "theme_color": "#05060c",
+  "categories": ["games", "travel", "lifestyle"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

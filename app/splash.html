@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;padding:0;background:#05070f;overflow:hidden;}
+svg{display:block;}
+</style></head><body>
+<svg id="sp" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const q = new URLSearchParams(location.search);
+const W = +q.get('w') || 1280, H = +q.get('h') || 1920;
+const svg = document.getElementById('sp');
+svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+const M = Math.min(W, H);
+const cx = W / 2, cy = H * (W < H ? 0.40 : 0.44);
+const k = M * 0.00118;           // artwork scale relative to short side
+const ts = Math.max(18, M * 0.052); // title size
+const ss = Math.max(10, M * 0.0165);
+let stars = '';
+const seed = 7; let s = seed;
+function rnd() { s = (s * 9301 + 49297) % 233280; return s / 233280; }
+for (let i = 0; i < 46; i++) {
+  const x = rnd() * W, y = rnd() * H * 0.78, r = 0.6 + rnd() * 1.4, o = 0.15 + rnd() * 0.5;
+  stars += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#cfefff" opacity="${o.toFixed(2)}"/>`;
+}
+svg.innerHTML = `
+<defs>
+  <radialGradient id="bg" cx="50%" cy="${(cy / H * 100).toFixed(1)}%" r="75%">
+    <stop offset="0%" stop-color="#14203c"/><stop offset="55%" stop-color="#0a1022"/><stop offset="100%" stop-color="#04060d"/>
+  </radialGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#66f0ff" stop-opacity=".32"/><stop offset="100%" stop-color="#66f0ff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#ffd79a" stop-opacity=".95"/><stop offset="100%" stop-color="#ff9f55" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="mt" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#bfefff"/><stop offset="100%" stop-color="#3aa8c9"/>
+  </linearGradient>
+  <linearGradient id="road" x1="0" y1="1" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffc46b" stop-opacity=".15"/><stop offset="60%" stop-color="#ffc46b" stop-opacity=".9"/><stop offset="100%" stop-color="#ffe2ab" stop-opacity="1"/>
+  </linearGradient>
+</defs>
+<rect width="${W}" height="${H}" fill="url(#bg)"/>
+${stars}
+<g transform="translate(${cx} ${cy}) scale(${k}) translate(-256 -236)">
+  <circle cx="256" cy="236" r="206" fill="url(#glow)"/>
+  <circle cx="256" cy="150" r="74" fill="url(#sun)"/>
+  <circle cx="256" cy="150" r="26" fill="#ffd79a" opacity=".92"/>
+  <path d="M96 330 L196 196 L244 258 L286 176 L364 300 L416 330 Z" fill="url(#mt)" opacity=".92"/>
+  <path d="M196 196 L216 222 L204 232 L190 218 L178 230 L172 220 Z" fill="#f4fbff" opacity=".92"/>
+  <path d="M286 176 L304 200 L292 208 L282 196 L270 208 L264 198 Z" fill="#f4fbff" opacity=".92"/>
+  <path d="M96 330 L196 196 L244 258 L286 176 L364 300 L416 330 Z" fill="none" stroke="#66f0ff" stroke-opacity=".55" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M120 430 C 190 400 176 356 232 342 C 286 328 300 318 322 300" fill="none" stroke="url(#road)" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 17"/>
+  <g transform="translate(256 236)">
+    <rect x="-52" y="-52" width="104" height="104" transform="rotate(45)" fill="rgba(5,8,16,.62)" stroke="#66f0ff" stroke-opacity=".85" stroke-width="3.5"/>
+    <text x="0" y="20" text-anchor="middle" font-family="'Noto Serif SC','Songti SC','SimSun',serif" font-size="62" font-weight="700" fill="#eafcff">山</text>
+  </g>
+</g>
+<text x="${cx}" y="${(cy + M * 0.36).toFixed(1)}" text-anchor="middle" font-family="'Noto Serif SC','Songti SC','SimSun',serif" font-size="${ts}" font-weight="700" letter-spacing="${ts * 0.22}" fill="#f2f6fb">朝圣者之路</text>
+<text x="${cx}" y="${(cy + M * 0.36 + ts * 1.35).toFixed(1)}" text-anchor="middle" font-family="'SF Mono','Consolas',ui-monospace,monospace" font-size="${ss}" letter-spacing="${ss * 0.42}" fill="#7f93ad">C Y B E R   P I L G R I M A G E</text>
+<text x="${cx}" y="${(H - M * 0.085).toFixed(1)}" text-anchor="middle" font-family="'Noto Serif SC','Songti SC','SimSun',serif" font-size="${ss * 1.05}" letter-spacing="${ss * 0.2}" fill="#8fa2b8" opacity=".8">山没有顶峰，只有归途。</text>
+`;
+</script>
+</body></html>

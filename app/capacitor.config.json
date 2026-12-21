@@ -1,0 +1,18 @@
+{
+  "appId": "com.pilgrim.cyber",
+  "appName": "朝圣者之路",
+  "webDir": "www",
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 500,
+      "backgroundColor": "#05060c",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP"
+    },
+    "StatusBar": {
+      "overlaysWebView": false,
+      "style": "DARK",
+      "backgroundColor": "#05060c"
+    }
+  }
+}

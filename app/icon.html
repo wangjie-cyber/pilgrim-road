@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;padding:0;background:#05070f;overflow:hidden;}
+svg{display:block;}
+</style></head><body>
+<svg id="ic" xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"></svg>
+<script>
+const q = new URLSearchParams(location.search);
+const S = 512;
+const maskable = q.get('m') === '1';
+const svg = document.getElementById('ic');
+const k = maskable ? 0.76 : 0.92; // content scale (maskable keeps inside safe zone)
+function star(x, y, r, o) { return `<circle cx="${x}" cy="${y}" r="${r}" fill="#cfefff" opacity="${o}"/>`; }
+let stars = '';
+const pts = [[70,84,1.6,.7],[118,52,1.1,.5],[402,70,1.8,.75],[446,132,1.1,.45],[62,196,1.2,.5],[452,232,1.4,.55],[96,146,1,.4],[420,308,1.2,.5],[388,42,1,.45],[150,44,1,.4]];
+pts.forEach(p => { stars += star(p[0], p[1], p[2], p[3]); });
+svg.innerHTML = `
+<defs>
+  <radialGradient id="bg" cx="50%" cy="38%" r="78%">
+    <stop offset="0%" stop-color="#16223f"/>
+    <stop offset="55%" stop-color="#0a1022"/>
+    <stop offset="100%" stop-color="#04060d"/>
+  </radialGradient>
+  <linearGradient id="road" x1="0" y1="1" x2="1" y2="0">
+    <stop offset="0%" stop-color="#ffc46b" stop-opacity=".15"/>
+    <stop offset="60%" stop-color="#ffc46b" stop-opacity=".9"/>
+    <stop offset="100%" stop-color="#ffe2ab" stop-opacity="1"/>
+  </linearGradient>
+  <linearGradient id="mt" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#bfefff"/>
+    <stop offset="100%" stop-color="#3aa8c9"/>
+  </linearGradient>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#66f0ff" stop-opacity=".34"/>
+    <stop offset="100%" stop-color="#66f0ff" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#ffd79a" stop-opacity=".95"/>
+    <stop offset="100%" stop-color="#ff9f55" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+${stars}
+<circle cx="256" cy="236" r="196" fill="url(#glow)"/>
+<g transform="translate(256 236) scale(${k}) translate(-256 -236)">
+  <!-- distant sun -->
+  <circle cx="256" cy="150" r="74" fill="url(#sun)"/>
+  <circle cx="256" cy="150" r="26" fill="#ffd79a" opacity=".92"/>
+  <!-- mountain ridge -->
+  <path d="M96 330 L196 196 L244 258 L286 176 L364 300 L416 330 Z" fill="url(#mt)" opacity=".92"/>
+  <path d="M196 196 L216 222 L204 232 L190 218 L178 230 L172 220 Z" fill="#f4fbff" opacity=".92"/>
+  <path d="M286 176 L304 200 L292 208 L282 196 L270 208 L264 198 Z" fill="#f4fbff" opacity=".92"/>
+  <path d="M96 330 L196 196 L244 258 L286 176 L364 300 L416 330 Z" fill="none" stroke="#66f0ff" stroke-opacity=".55" stroke-width="3" stroke-linejoin="round"/>
+  <!-- road -->
+  <path d="M120 430 C 190 400 176 356 232 342 C 286 328 300 318 322 300" fill="none" stroke="url(#road)" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 17"/>
+  <!-- seal diamond -->
+  <g transform="translate(256 236)">
+    <rect x="-52" y="-52" width="104" height="104" transform="rotate(45)" fill="rgba(5,8,16,.62)" stroke="#66f0ff" stroke-opacity=".85" stroke-width="3.5"/>
+    <text x="0" y="20" text-anchor="middle" font-family="'Noto Serif SC','Songti SC','SimSun',serif" font-size="62" font-weight="700" fill="#eafcff">山</text>
+  </g>
+</g>
+`;
+</script>
+</body></html>
